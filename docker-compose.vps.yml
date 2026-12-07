@@ -1,0 +1,44 @@
+# ==============================================================================
+# CODEY — DEPLOY EM PRODUÇÃO NA VPS (MODO INFORMATIVO + EVOLUTION API v2)
+#
+# Pré-requisito: arquivo `.env` preenchido na mesma pasta com:
+#   DATA_ADAPTER_MODE=informative
+#   LLM_PROVIDER=gemini
+#   GEMINI_API_KEY=...
+#   GEMINI_MODEL=gemini-3.5-flash-lite
+#   EVOLUTION_API_URL=https://evo.fidustecnologia.com.br
+#   EVOLUTION_API_KEY=...
+#   EVOLUTION_INSTANCE_NAME=Agent Codejobs
+#   EVOLUTION_WEBHOOK_SECRET=...
+#
+# Uso na VPS:
+#   docker compose -f docker-compose.vps.yml up -d --build
+# ==============================================================================
+services:
+  codey-whatsapp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: codejobs/codey-whatsapp:latest
+    container_name: codejobs-codey-whatsapp
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOST=0.0.0.0
+      - DATA_ADAPTER_MODE=informative
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

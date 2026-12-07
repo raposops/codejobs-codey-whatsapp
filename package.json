@@ -1,0 +1,31 @@
+{
+  "name": "codejobs-codey-whatsapp",
+  "version": "1.0.0",
+  "description": "Codey — Agente Oficial de Atendimento com IA da Codejobs para WhatsApp, construído estritamente conforme o Manual Mestre v1.0.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "simulate": "tsx src/cli/simulate.ts",
+    "setup:evolution": "tsx src/cli/setupEvolution.ts",
+    "setup:supabase": "tsx src/cli/setupSupabase.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "@supabase/supabase-js": "^2.49.4",
+    "dotenv": "^16.5.0",
+    "fastify": "^5.3.2",
+    "openai": "^4.96.0",
+    "zod": "^3.24.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  }
+}
